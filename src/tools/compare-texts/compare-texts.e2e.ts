@@ -200,6 +200,18 @@ test('dos archivos de casi 2 MB y miles de cambios no congelan la página', asyn
   await expect(page.locator('.compare-pane ins').first()).toHaveText('fila');
 });
 
+test('una tesis entera se compara y se puede seguir escribiendo en ella', async ({ page }) => {
+  // Unas 120 000 palabras: cada párrafo es una sola línea larga, como al guardar desde Word.
+  const paragraphs = Array.from({ length: 2000 }, (_, index) => `${index + 1}. ${'los datos del estudio permiten afirmar una relación '.repeat(7)}`);
+  const changed = paragraphs.map((text, index) => (index % 20 ? text : text.replace('datos', 'resultados')));
+  await page.locator('input[type=file]').setInputFiles([file('tesis.txt', paragraphs.join('\n\n')), file('tesis-2.txt', changed.join('\n\n'))]);
+  await expect(page.getByRole('heading', { name: '100 diferencias' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.compare-pane ins').first()).toHaveText('resultados');
+  await after(page).press('ControlOrMeta+End');
+  await page.keyboard.type(' fin');
+  await expect(page.getByRole('heading', { name: '101 diferencias' })).toBeVisible({ timeout: 15_000 });
+});
+
 test('no abre más de dos archivos ni uno vacío, y conserva lo escrito', async ({ page }) => {
   await before(page).fill('mi texto');
   const picker = page.locator('input[type=file]');

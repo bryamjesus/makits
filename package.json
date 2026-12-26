@@ -2,7 +2,7 @@
   "name": "makits-front",
   "private": true,
   "type": "module",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -21,7 +21,7 @@
     "@fontsource-variable/grandstander": "5.3.1",
     "@fontsource/m-plus-rounded-1c": "5.3.1",
     "astro": "7.5.3",
-    "diff": "9.0.0",
+    "diff": "10.0.1",
     "fflate": "0.8.4",
     "lucide-preact": "1.95.0",
     "pdfjs-dist": "6.5.438",
